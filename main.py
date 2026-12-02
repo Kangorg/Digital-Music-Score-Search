@@ -1,12 +1,13 @@
 # Nolan McPherson & Hasanein Farhat
 
 import json
+import sorted_array
 
 # opens and reads the "maestro-v3.0.0.json" file
 with open("maestro-v3.0.0.json", "r", encoding="utf-8") as file:
     data = json.load(file)
 
-# The file "maestro-v3.0.0.json" has 1275 different "keys" with the searchable categories being:
+# The file "maestro-v3.0.0.json" has 1276 different "keys" with the searchable categories being:
 # The composer of the piece "canonical_composer"
 # The title of the piece "canonical_title"
 # The suggested train/validation/test split "split"
@@ -24,6 +25,26 @@ print(data.keys())
 # The second "get" expresses which key in that category to return the value of
 # It should runs in O(1) time? Because it's a hash table python does not scan through keys one by one;
 # Instead, it uses the hash to jump directly to the memory location where that key belongs.
-print(data.get("canonical_composer"))
-composer_name = data.get("canonical_composer").get("1275")
-print(composer_name)
+# -print(data.get("canonical_composer"))
+# -composer_name = data.get("canonical_composer").get("1275")
+# -print(composer_name)
+
+print(data.get("duration"))
+duration = data.get("duration")
+# WORK ON ME - make duration a list - can just get the values from the dictionary in a list? No, .values() is a view object not a static copy
+# Should be in list form now
+print(len(duration))
+duration_list_view = list(duration.values())
+print(duration_list_view)
+print(len(duration_list_view))
+duration_list = []
+i = 0
+while i < len(duration):
+    duration_list.append(duration.get(str(i)))
+    i += 1
+print(duration_list)
+print(duration_list[1275])
+# WORK ON ME - Duration_list is in list form I think but merge_sort still returns None. Need to add/fix return to merge_sort?
+print(sorted_array.merge_sort(duration_list))
+sorted_duration_list = sorted_array.merge_sort(duration_list)
+print(sorted_duration_list)
