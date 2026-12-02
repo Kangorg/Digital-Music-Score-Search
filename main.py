@@ -1,3 +1,5 @@
+#Nolan McPherson & Hasanein Farhat
+
 import json
 
 #opens and reads the "maestro-v3.0.0.json" file
