@@ -44,11 +44,27 @@ print(len(duration_list_view))
 duration_list = []
 i = 0
 while i < len(duration):
-    duration_list.append(duration.get(str(i)))
-    i += 1
+   duration_list.append(duration.get(str(i)))
+   i += 1
 print(duration_list)
 print(duration_list[1275])
 # WORK ON ME - Duration_list is in list form I think but merge_sort still returns None. Need to add/fix return to merge_sort?
 print(sorted_array.merge_sort(duration_list))
 sorted_duration_list = sorted_array.merge_sort(duration_list)
 print(sorted_duration_list)
+        # AVL Tree#
+        #create AVL Tree
+avl = test1.AVLTree()
+# insert duration values
+for i in range(len(duration_list)):
+    avl.add(duration_list[i], i)
+
+    print("AVL Tree created successfully")
+    #search AVL
+    search_value = duration_list[0]
+    result = avl.search(avl.root, search_value)
+
+    if result is not None:
+        print("Found in AVL Tree:", result.record)
+    else:
+        print("Not found in AVL tree")
