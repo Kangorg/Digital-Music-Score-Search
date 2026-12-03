@@ -2,11 +2,14 @@
 
 import json
 import sorted_array
-import test1
+import AVL
 
 # opens and reads the "maestro-v3.0.0.json" file
-with open("maestro-v3.0.0.json", "r", encoding="utf-8") as file:
-    data = json.load(file)
+# with open("maestro-v3.0.0.json", "r", encoding="utf-8") as file:
+#    data = json.load(file)
+
+with open("maestro-v3.0.0.json") as json_file:
+    data = json.load(json_file)
 
 # The file "maestro-v3.0.0.json" has 1276 different "keys" with the searchable categories being:
 # The composer of the piece "canonical_composer"
@@ -51,7 +54,7 @@ sorted_duration_list = sorted_array.merge_sort(duration_list)
 print(sorted_duration_list)
         # AVL Tree#
         #create AVL Tree
-avl = test1.AVLTree()
+avl = AVL.AVLTree()
 # insert duration values
 for i in range(len(duration_list)):
     avl.add(duration_list[i], i)
