@@ -33,7 +33,7 @@ print(data.keys())
 # -composer_name = data.get("canonical_composer").get("1275")
 # -print(composer_name)
 
-print(data.get("duration"))
+print(data)
 duration = data.get("duration")
 # WORK ON ME - make duration a list - can just get the values from the dictionary in a list? No, .values() is a view object not a static copy
 # Should be in list form now
@@ -52,6 +52,17 @@ print(duration_list[1275])
 print(sorted_array.merge_sort(duration_list))
 sorted_duration_list = sorted_array.merge_sort(duration_list)
 print(sorted_duration_list)
+# New merge sort function
+# Takes the data dict which is a column-oriented dict and converts it to a list of row dicts
+rows = sorted_array.to_rows(data)
+# Sort by duration
+sorted_array.merge_sort(rows, key=lambda r: r["duration"])
+for r in rows:
+    print(r["duration"], r["canonical_composer"], r["canonical_title"], r["split"], r["year"])
+# Sort by composer
+sorted_array.merge_sort(rows, key=lambda r: r["canonical_composer"])
+for r in rows:
+    print(r["canonical_composer"], r["duration"], r["canonical_title"], r["split"], r["year"])
         # AVL Tree#
         #create AVL Tree
 avl = AVL.AVLTree()
@@ -68,3 +79,4 @@ for i in range(len(duration_list)):
         print("Found in AVL Tree:", result.record)
     else:
         print("Not found in AVL tree")
+print(avl.height(avl.root))
