@@ -9,6 +9,12 @@ class AVLNode:
 class AVLTree:
     def __init__(tree):
         tree.root = None
+    #insert method
+    def add(tree, key, record):
+        tree.root = tree.insert(tree.root, key, record)
+
+    def remove(tree, key):
+        tree.root = tree.delete(tree.root, key)
 
     def height(tree, node):
         if node is None:
@@ -70,13 +76,12 @@ class AVLTree:
         tree.update_height(node)
         balance = tree.balance(node)
         if balance > 1 and key < node.left.key:
-            return tree.rotate_left(node)
+            return tree.rotate_right(node)
         if balance > 1 and key > node.left.key:
             node.left = tree.rotate_left(node.left)
             return tree.rotate_right(node)
         if balance < -1 and key > node.right.key:
-            node.right = tree.rotate_right(node.right)
-            return tree.rotate_right(node)
+            return tree.rotate_left(node)
         if balance < -1 and key < node.right.key:
             node.right = tree.rotate_right (node.right)
             return tree.rotate_left(node)
@@ -86,7 +91,7 @@ class AVLTree:
         if node is None:
             return None
 
-        elif key == node.key:
+        if key == node.key:
                 return node
         elif key < node.key:
             return tree.search(node.left , key)
