@@ -2,11 +2,14 @@
 
 import json
 import sorted_array
-import test1
+
 
 # opens and reads the "maestro-v3.0.0.json" file
-with open("maestro-v3.0.0.json", "r", encoding="utf-8") as file:
-    data = json.load(file)
+# with open("maestro-v3.0.0.json", "r", encoding="utf-8") as file:
+#    data = json.load(file)
+
+with open("maestro-v3.0.0.json") as json_file:
+    data = json.load(json_file)
 
 # The file "maestro-v3.0.0.json" has 1276 different "keys" with the searchable categories being:
 # The composer of the piece "canonical_composer"
