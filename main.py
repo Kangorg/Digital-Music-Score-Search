@@ -2,6 +2,7 @@
 
 import json
 import sorted_array
+import test1
 
 # opens and reads the "maestro-v3.0.0.json" file
 with open("maestro-v3.0.0.json", "r", encoding="utf-8") as file:
