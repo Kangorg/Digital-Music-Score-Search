@@ -19,9 +19,9 @@ with open("maestro-v3.0.0.json") as json_file:
 
 # Python dictionaries are implemented as hash tables
 # Prints out the keys of the dictionary data
-print(data.keys())
+#print(data.keys())
 # Prints all of data
-print(data)
+#print(data)
 
 # New merge sort function
 # Takes the data dict which is a column-oriented dict and converts it to a list of row dicts
@@ -34,6 +34,9 @@ for r in rows:
 sorted_array.merge_sort(rows, key=lambda r: r["canonical_composer"])
 for r in rows:
     print(r["canonical_composer"], r["duration"], r["canonical_title"], r["split"], r["year"])
+print(len(rows))
+rows.pop(0)
+print(len(rows))
         # AVL Tree#
         #create AVL Tree
 avl = AVL.AVLTree()
@@ -50,4 +53,9 @@ for i in range(len(rows)):
         print("Found in AVL Tree:", result.record)
     else:
         print("Not found in AVL tree")
+print("Height of the AVL tree: " + str(avl.height(avl.root)))
+i = 0
+while i < 600:
+    avl.remove(i)
+    i += 1
 print("Height of the AVL tree: " + str(avl.height(avl.root)))
