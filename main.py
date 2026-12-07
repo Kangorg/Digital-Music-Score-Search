@@ -3,6 +3,7 @@
 import json
 import sorted_array
 import AVL
+import timeit
 
 # opens and reads the "maestro-v3.0.0.json" file
 with open("maestro-v3.0.0.json") as json_file:
@@ -37,6 +38,11 @@ for r in rows:
 print(len(rows))
 rows.pop(0)
 print(len(rows))
+print("shows rows[0] before insert")
+print(rows[0])
+rows.insert(0, rows[1274])
+print("shows rows[0] after insert")
+print(rows[0])
         # AVL Tree#
         #create AVL Tree
 avl = AVL.AVLTree()
